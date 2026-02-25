@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Wish!</title>
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+        }
+
+        body {
+            margin: 0;
+            background: #0a0a0a;
+            color: white;
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animated Background Balloons */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 70px;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* The Content Box */
+        .glass-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.2);
+            z-index: 100;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #fff;
+            text-shadow: 
+                0 0 7px #fff,
+                0 0 10px #fff,
+                0 0 21px var(--neon-blue),
+                0 0 42px var(--neon-blue),
+                0 0 82px var(--neon-blue);
+            animation: flicker 2s infinite alternate;
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid var(--neon-purple);
+            color: var(--neon-purple);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            box-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        .btn:hover {
+            background: var(--neon-purple);
+            color: white;
+            box-shadow: 0 0 40px var(--neon-purple);
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px var(--neon-blue), 0 0 42px var(--neon-blue);
+            }
+            20%, 24%, 55% {       
+                text-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <h1>Ammuse....</h1>
+        <p>Happy Birth Day ! </p>
+        <button class="btn" onclick="addBalloon()">yeeee! 🎈</button>
+    </div>
+
+    <script>
+        function createBalloon() {
+            const colors = ['#ff007f', '#00f3ff', '#bc13fe', '#fffb00'];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            // Randomize position and color
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.boxShadow = `0 0 20px ${balloon.style.backgroundColor}`;
+            
+            // Randomize speed
+            const duration = Math.random() * 5 + 5;
+            balloon.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(balloon);
+
+            // Remove after animation
+            setTimeout(() => {
+                balloon.remove();
+            }, duration * 1000);
+        }
+
+        // Generate initial balloons
+        for(let i=0; i<15; i++) {
+            setTimeout(createBalloon, i * 300);
+        }
+
+        // Keep them coming
+        setInterval(createBalloon, 800);
+
+        function addBalloon() {
+            for(let i=0; i<5; i++) createBalloon();
+        }
+    </script>
+</body>
+</html>
